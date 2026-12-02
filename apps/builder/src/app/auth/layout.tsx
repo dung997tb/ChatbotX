@@ -1,4 +1,5 @@
 import { AuthLanguageSelector } from "@/features/auth/auth-language-selector"
+import { OwnBrandHeader } from "@/own/branding/own-brand-header"
 
 export default function AuthLayout({
   children,
@@ -8,6 +9,7 @@ export default function AuthLayout({
   return (
     <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10">
       <div className="flex w-full max-w-sm flex-col gap-6">
+        <OwnBrandHeader />
         {children}
         <AuthLanguageSelector />
       </div>

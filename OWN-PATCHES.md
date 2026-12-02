@@ -7,3 +7,5 @@ Pre-existing core files modified:
 | Path | Reason |
 | --- | --- |
 | `packages/database/src/schema/index.ts` | Added single `export * from "./own"` barrel line to register `own_platform_settings` and `own_audit_entries` schemas |
+| `apps/builder/src/app/auth/layout.tsx` | Render `<OwnBrandHeader />` above auth page children (no-op when `OWN_FEATURES_ENABLED` is off) |
+| `apps/builder/src/app/layout.tsx` | Override `generateMetadata()` title, description, and favicon from own platform branding when `OWN_FEATURES_ENABLED` is on |

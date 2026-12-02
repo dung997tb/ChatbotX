@@ -1,6 +1,11 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest"
-import { isValidHexColor, isValidHttpUrl, resolveBranding } from "./resolve"
+import {
+  isValidHexColor,
+  isValidHttpUrl,
+  pickBrandingMetadata,
+  resolveBranding,
+} from "./resolve"
 import { DEFAULT_BRANDING } from "./types"
 
 describe("isValidHexColor", () => {
@@ -142,5 +147,61 @@ describe("resolveBranding", () => {
       "primaryColor",
       "supportUrl",
     ])
+  })
+})
+
+describe("pickBrandingMetadata", () => {
+  it("uses custom platformName over fallbackName", () => {
+    expect(
+      pickBrandingMetadata(
+        {
+          ...DEFAULT_BRANDING,
+          platformName: "  OwnBrand Test  ",
+          faviconUrl: "https://cdn.example.com/favicon.png",
+        },
+        "Tenant Fallback",
+      ),
+    ).toEqual({
+      title: "OwnBrand Test",
+      faviconUrl: "https://cdn.example.com/favicon.png",
+    })
+  })
+
+  it("falls back to fallbackName when platformName is empty or whitespace", () => {
+    expect(
+      pickBrandingMetadata(
+        {
+          ...DEFAULT_BRANDING,
+          platformName: "   ",
+          faviconUrl: "",
+        },
+        "Tenant Fallback",
+      ),
+    ).toEqual({
+      title: "Tenant Fallback",
+      faviconUrl: null,
+    })
+  })
+
+  it("passes through non-empty faviconUrl and returns null when empty", () => {
+    expect(
+      pickBrandingMetadata(
+        {
+          ...DEFAULT_BRANDING,
+          faviconUrl: "https://example.com/icon.ico",
+        },
+        "Fallback",
+      ).faviconUrl,
+    ).toBe("https://example.com/icon.ico")
+
+    expect(
+      pickBrandingMetadata(
+        {
+          ...DEFAULT_BRANDING,
+          faviconUrl: "   ",
+        },
+        "Fallback",
+      ).faviconUrl,
+    ).toBeNull()
   })
 })

@@ -71,3 +71,21 @@ export function resolveBranding(stored: unknown): PlatformBranding {
     supportUrl: resolveUrlField(record.supportUrl),
   }
 }
+
+/**
+ * Picks document metadata overrides (`title` and `faviconUrl`) from resolved
+ * platform branding, falling back to `fallbackName` when `platformName` is blank
+ * and `null` when `faviconUrl` is empty.
+ */
+export function pickBrandingMetadata(
+  branding: Pick<PlatformBranding, "platformName" | "faviconUrl">,
+  fallbackName: string,
+): { title: string; faviconUrl: string | null } {
+  const trimmedName = branding.platformName.trim()
+  const trimmedFavicon = branding.faviconUrl.trim()
+
+  return {
+    title: trimmedName.length > 0 ? trimmedName : fallbackName,
+    faviconUrl: trimmedFavicon.length > 0 ? trimmedFavicon : null,
+  }
+}

@@ -16,6 +16,9 @@ import { getDirection } from "@/i18n/direction"
 import { getDomainFromHeader } from "@/lib/domain"
 import { QueryProvider } from "@/lib/query/query-provider"
 import { getUserTimezone } from "@/lib/timezone"
+import { pickBrandingMetadata } from "@/own/branding/resolve"
+import { getPlatformBranding } from "@/own/branding/service"
+import { isOwnFeaturesEnabled } from "@/own/flag"
 import "./globals.css"
 import "./themes.css"
 import { DirectionProvider } from "@chatbotx.io/ui/components/ui/direction"
@@ -30,11 +33,27 @@ export const viewport: Viewport = {
 }
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { name, faviconUrl } = await getTenantSettings()
+  const { name, faviconUrl: tenantFaviconUrl } = await getTenantSettings()
+
+  let title = name
+  let faviconUrl = tenantFaviconUrl
+
+  if (isOwnFeaturesEnabled()) {
+    try {
+      const branding = await getPlatformBranding()
+      const picked = pickBrandingMetadata(branding, name)
+      title = picked.title
+      if (picked.faviconUrl) {
+        faviconUrl = picked.faviconUrl
+      }
+    } catch {
+      // Keep tenant metadata fallback if own branding lookup fails.
+    }
+  }
 
   return {
-    title: name,
-    description: name,
+    title,
+    description: title,
     icons: [
       {
         rel: "icon",
