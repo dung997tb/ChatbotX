@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { getCurrentUserId } from "@/lib/auth/utils"
 import { logger } from "@/lib/log"
+import { recordAudit } from "@/own/audit/service"
 import {
   BrandingValidationError,
   getPlatformBranding,
@@ -42,6 +43,12 @@ export async function PUT(req: NextRequest) {
 
   try {
     const branding = await setPlatformBranding(body, userId)
+    await recordAudit({
+      actorUserId: userId,
+      action: "own.branding.updated",
+      targetType: "platform_settings",
+      targetId: "branding",
+    })
     return NextResponse.json({ branding }, { status: 200 })
   } catch (error) {
     if (error instanceof BrandingValidationError) {
