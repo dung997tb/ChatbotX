@@ -1,6 +1,16 @@
 # OWN-PATCHES
 
-Clean-room own additions live in `apps/builder/src/own/`, `packages/database/src/schema/own/`, `apps/builder/src/app/api/own/`, `packages/database/drizzle/20261202223940_own_platform_settings/`, `packages/database/drizzle/20261202224719_own_audit_entries/`, and this `OWN-PATCHES.md` file.
+Clean-room own additions live in `apps/builder/src/own/`, `packages/database/src/schema/own/`, `apps/builder/src/app/api/own/`, `packages/database/drizzle/20261202223940_own_platform_settings/`, `packages/database/drizzle/20261202224719_own_audit_entries/`, `packages/database/drizzle/20261202230357_own_rbac_and_teams/`, and this `OWN-PATCHES.md` file.
+
+Added own tables (`packages/database/drizzle/20261202230357_own_rbac_and_teams/`):
+- `own_member_roles` (`packages/database/src/schema/own/rbac.ts`)
+- `own_inbox_teams`, `own_inbox_team_members`, `own_conversation_team_assignments` (`packages/database/src/schema/own/teams.ts`)
+
+Added own RBAC + inbox teams API routes (`apps/builder/src/app/api/own/workspaces/[workspaceId]/`):
+- `GET`, `PUT` `/api/own/workspaces/[workspaceId]/members`
+- `GET`, `POST` `/api/own/workspaces/[workspaceId]/teams`
+- `POST`, `DELETE` `/api/own/workspaces/[workspaceId]/teams/[teamId]/members`
+- `GET`, `PUT` `/api/own/workspaces/[workspaceId]/assignments`
 
 Pre-existing core files modified:
 
