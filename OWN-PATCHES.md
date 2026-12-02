@@ -1,9 +1,9 @@
 # OWN-PATCHES
 
-no core files modified
+Clean-room own additions live in `apps/builder/src/own/`, `packages/database/src/schema/own/`, `apps/builder/src/app/api/own/`, `packages/database/drizzle/20261202223940_own_platform_settings/`, and this `OWN-PATCHES.md` file.
 
-All foundation slice additions live exclusively in additive paths (`apps/builder/src/own/`, `packages/database/src/schema/own/`, `apps/builder/src/app/api/own/`, and this `OWN-PATCHES.md` file). Zero pre-existing files were modified.
+Pre-existing core files modified:
 
 | Path | Reason |
 | --- | --- |
-| _None_ | No pre-existing files modified |
+| `packages/database/src/schema/index.ts` | Added single `export * from "./own"` barrel line to register `own_platform_settings` schema |
